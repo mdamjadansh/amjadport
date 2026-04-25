@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Specialist — Generative Engine Optimization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --midnight: #04091A;
+    --navy: #080F22;
+    --navy-2: #0D1830;
+    --cyan: #00D4FF;
+    --cyan-2: #00FFCC;
+    --cyan-glow: rgba(0, 212, 255, 0.15);
+    --cyan-faint: rgba(0, 212, 255, 0.06);
+    --slate: #7A8BA6;
+    --slate-2: #4A5A70;
+    --white: #EEF2FF;
+    --white-dim: rgba(238,242,255,0.7);
+    --white-faint: rgba(238,242,255,0.08);
+    --border: rgba(0,212,255,0.12);
+    --border-slate: rgba(122,139,166,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--midnight);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(4,9,26,0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    color: var(--white);
+  }
+
+  .nav-logo span {
+    color: var(--cyan);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--slate);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 0.55rem 1.4rem;
+    border: 0.5px solid var(--cyan);
+    color: var(--cyan);
+    border-radius: 2px;
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .nav-cta:hover {
+    background: var(--cyan);
+    color: var(--midnight);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  #neural-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.7;
+  }
+
+  .hero-gradient {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 70% 50%, rgba(0,212,255,0.06) 0%, transparent 65%),
+                radial-gradient(ellipse 40% 60% at 20% 80%, rgba(0,255,204,0.04) 0%, transparent 60%),
+                linear-gradient(to bottom, transparent 60%, var(--midnight) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 4rem;
+    max-width: 760px;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    border: 0.5px solid var(--border);
+    background: var(--cyan-faint);
+    padding: 0.4rem 0.9rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--cyan);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 5.5vw, 5rem);
+    font-weight: 800;
+    line-height: 1.03;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 .accent { color: var(--cyan); }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--white-dim);
+    line-height: 1.75;
+    max-width: 520px;
+    margin-bottom: 2.8rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.85rem 2rem;
+    background: var(--cyan);
+    color: var(--midnight);
+    border: none;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+
+  .btn-ghost {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--white-dim);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--white); }
+
+  .hero-stats {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 3rem;
+    padding: 2rem 4rem;
+    border-top: 0.5px solid var(--border-slate);
+    margin-top: auto;
+    animation: fadeUp 1.2s ease both;
+  }
+
+  .stat-item .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .stat-item .stat-num span { color: var(--cyan); }
+
+  .stat-item .stat-label {
+    font-size: 0.78rem;
+    color: var(--slate);
+    margin-top: 0.3rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  #hero { flex-direction: column; justify-content: center; gap: 0; }
+
+  .hero-main { flex: 1; display: flex; align-items: center; width: 100%; }
+
+  .hero-stats-bar {
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 0;
+    border-top: 0.5px solid var(--border-slate);
+    padding: 2rem 4rem;
+  }
+
+  .hero-stats-bar .stat-item {
+    flex: 1;
+    padding-right: 3rem;
+    border-right: 0.5px solid var(--border-slate);
+    margin-right: 3rem;
+  }
+
+  .hero-stats-bar .stat-item:last-child {
+    border-right: none;
+    margin-right: 0;
+  }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; padding: 7rem 4rem; }
+
+  .section-tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .section-tag::before {
+    content: '';
+    width: 20px;
+    height: 0.5px;
+    background: var(--cyan);
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    font-size: 0.95rem;
+    color: var(--white-dim);
+    line-height: 1.7;
+    max-width: 500px;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--navy); }
+
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+    margin-bottom: 4rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border-slate);
+    border: 0.5px solid var(--border-slate);
+  }
+
+  .service-card {
+    background: var(--navy-2);
+    padding: 2.2rem;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: transparent;
+    transition: background 0.25s;
+  }
+
+  .service-card:hover::before { background: var(--cyan); }
+  .service-card:hover { background: rgba(13,24,48,0.95); }
+
+  .service-icon {
+    width: 40px; height: 40px;
+    margin-bottom: 1.4rem;
+    opacity: 0.9;
+  }
+
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.65rem;
+    letter-spacing: -0.01em;
+  }
+
+  .service-card p {
+    font-size: 0.85rem;
+    color: var(--slate);
+    line-height: 1.65;
+  }
+
+  /* ── CASE STUDIES BENTO ── */
+  #case-studies { background: var(--midnight); }
+
+  .cs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto;
+    gap: 1rem;
+  }
+
+  .bento-card {
+    background: var(--navy);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s;
+  }
+
+  .bento-card:hover { border-color: rgba(0,212,255,0.35); }
+
+  .bento-card.span-7 { grid-column: span 7; }
+  .bento-card.span-5 { grid-column: span 5; }
+  .bento-card.span-4 { grid-column: span 4; }
+  .bento-card.span-8 { grid-column: span 8; }
+  .bento-card.span-12 { grid-column: span 12; }
+
+  .card-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 0.5rem;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    letter-spacing: -0.01em;
+  }
+
+  .card-domain {
+    font-size: 0.78rem;
+    color: var(--cyan);
+    margin-bottom: 1.2rem;
+    opacity: 0.8;
+  }
+
+  .metric-pair {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .metric { flex: 1; }
+
+  .metric .m-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--slate);
+    margin-bottom: 0.3rem;
+  }
+
+  .metric .m-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--cyan);
+    line-height: 1;
+  }
+
+  .metric .m-base {
+    font-size: 0.75rem;
+    color: var(--slate);
+    margin-top: 0.2rem;
+  }
+
+  .chart-container { margin-top: 1rem; }
+
+  .industry-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    background: var(--white-faint);
+    border: 0.5px solid var(--border-slate);
+    border-radius: 2px;
+    color: var(--slate);
+    margin-top: 0.6rem;
+  }
+
+  .achievement-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--cyan);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .achievement-desc {
+    font-size: 0.85rem;
+    color: var(--white-dim);
+    margin-top: 0.6rem;
+    line-height: 1.6;
+  }
+
+  /* ── INDUSTRIES ── */
+  #industries { background: var(--navy); }
+
+  .industries-flex {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 2.5rem;
+  }
+
+  .ind-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.4rem;
+    border: 0.5px solid var(--border-slate);
+    border-radius: 2px;
+    font-size: 0.85rem;
+    color: var(--white-dim);
+    background: var(--navy-2);
+    transition: border-color 0.2s, color 0.2s;
+    cursor: default;
+  }
+
+  .ind-pill:hover {
+    border-color: var(--cyan);
+    color: var(--white);
+  }
+
+  .ind-pill .ind-icon {
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--midnight); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+    margin-top: 3rem;
+  }
+
+  .project-card {
+    background: var(--navy);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 1.6rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cyan), var(--cyan-2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .project-card:hover { transform: translateY(-3px); border-color: var(--border); }
+  .project-card:hover::after { transform: scaleX(1); }
+
+  .project-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--slate-2);
+    margin-bottom: 1.2rem;
+  }
+
+  .project-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .project-industry {
+    font-size: 0.72rem;
+    color: var(--cyan);
+    opacity: 0.75;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .project-note {
+    font-size: 0.78rem;
+    color: var(--slate);
+    line-height: 1.55;
+  }
+
+  /* ── CTA ── */
+  #cta {
+    background: var(--navy-2);
+    border-top: 0.5px solid var(--border);
+    text-align: center;
+  }
+
+  .cta-inner {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  #cta h2 { margin-bottom: 1rem; }
+  #cta p { color: var(--white-dim); margin-bottom: 2.5rem; line-height: 1.7; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--midnight);
+    border-top: 0.5px solid var(--border-slate);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  footer .foot-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  footer .foot-logo span { color: var(--cyan); }
+
+  footer p {
+    font-size: 0.75rem;
+    color: var(--slate);
+    letter-spacing: 0.03em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--midnight); }
+  ::-webkit-scrollbar-thumb { background: var(--slate-2); border-radius: 2px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .hero-content { padding: 0 1.5rem; }
+    .hero-stats-bar { padding: 1.5rem; flex-wrap: wrap; gap: 1.5rem; }
+    .hero-stats-bar .stat-item { border-right: none; margin-right: 0; }
+    .services-header { grid-template-columns: 1fr; gap: 1.5rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .bento-card.span-7, .bento-card.span-5, .bento-card.span-4, .bento-card.span-8 { grid-column: span 12; }
+    .projects-grid { grid-template-columns: repeat(2,1fr); }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SEO<span>.</span>Expert</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#case-studies">Results</a></li>
+    <li><a href="#industries">Industries</a></li>
+    <li><a href="#projects">Projects</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Get Audit</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="neural-canvas"></canvas>
+  <div class="hero-gradient"></div>
+  <div class="hero-main">
+    <div class="hero-content">
+      <div class="hero-badge">Generative Engine Optimization — 2025</div>
+      <h1>
+        Rank Higher.<br>
+        Scale Faster.<br>
+        <span class="accent">Grow Smarter.</span>
+      </h1>
+      <p class="hero-sub">
+        Full-spectrum SEO — technical architecture, on-page precision, authority building, and AI-era visibility. Built for brands that demand measurable organic growth.
+      </p>
+      <div class="hero-actions">
+        <a href="#case-studies" class="btn-primary">View Results</a>
+        <a href="#services" class="btn-ghost">Explore Services →</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">7<span>×</span></div>
+      <div class="stat-label">Traffic Growth — FondTravels</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1000<span>+</span></div>
+      <div class="stat-label">Keywords Ranked — 30 Days</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3<span>×</span></div>
+      <div class="stat-label">Conversions — Flyofinder</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">7</div>
+      <div class="stat-label">Industries Served</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header fade-up">
+    <div>
+      <div class="section-tag">What I Do</div>
+      <h2>Full-Spectrum<br>SEO Expertise</h2>
+    </div>
+    <p class="section-desc">
+      From crawl budget optimization to content strategy and GEO — a holistic approach that covers every lever of organic growth in the AI-first search landscape.
+    </p>
+  </div>
+  <div class="services-grid fade-up">
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="19" stroke="#00D4FF" stroke-width="0.8"/>
+        <path d="M12 28 L20 12 L28 28" stroke="#00D4FF" stroke-width="1.2" stroke-linejoin="round" fill="none"/>
+        <path d="M14.5 23h11" stroke="#00D4FF" stroke-width="1"/>
+        <circle cx="20" cy="12" r="2" fill="#00D4FF" opacity="0.6"/>
+      </svg>
+      <h3>Technical SEO</h3>
+      <p>Site architecture, Core Web Vitals, crawlability, schema markup, log analysis, and structured data — precision-engineered for Googlebot and AI crawlers.</p>
+    </div>
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 40 40" fill="none">
+        <rect x="6" y="8" width="28" height="24" rx="1" stroke="#00D4FF" stroke-width="0.8"/>
+        <line x1="11" y1="16" x2="29" y2="16" stroke="#00D4FF" stroke-width="0.8"/>
+        <line x1="11" y1="21" x2="24" y2="21" stroke="#00D4FF" stroke-width="0.8"/>
+        <line x1="11" y1="26" x2="20" y2="26" stroke="#00D4FF" stroke-width="0.8"/>
+        <circle cx="29" cy="26" r="3.5" stroke="#00FFCC" stroke-width="0.8"/>
+        <line x1="31.5" y1="28.5" x2="34" y2="31" stroke="#00FFCC" stroke-width="1"/>
+      </svg>
+      <h3>On-Page Optimization</h3>
+      <p>Semantic keyword clustering, E-E-A-T signals, meta optimization, topical authority, and content structure aligned to search intent.</p>
+    </div>
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="19" stroke="#00D4FF" stroke-width="0.8"/>
+        <circle cx="20" cy="20" r="5" stroke="#00FFCC" stroke-width="0.8"/>
+        <line x1="20" y1="1" x2="20" y2="9" stroke="#00D4FF" stroke-width="0.8"/>
+        <line x1="20" y1="31" x2="20" y2="39" stroke="#00D4FF" stroke-width="0.8"/>
+        <line x1="1" y1="20" x2="9" y2="20" stroke="#00D4FF" stroke-width="0.8"/>
+        <line x1="31" y1="20" x2="39" y2="20" stroke="#00D4FF" stroke-width="0.8"/>
+      </svg>
+      <h3>Off-Page & Link Building</h3>
+      <p>Strategic authority acquisition through digital PR, editorial placements, niche-relevant link building, and brand mention signals.</p>
+    </div>
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 40 40" fill="none">
+        <path d="M8 32 L14 20 L20 25 L28 14 L34 18" stroke="#00D4FF" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+        <circle cx="34" cy="18" r="2.5" fill="#00FFCC"/>
+        <circle cx="8" cy="32" r="2" fill="#00D4FF" opacity="0.5"/>
+      </svg>
+      <h3>SEO Strategy & Analytics</h3>
+      <p>Data-driven roadmaps, competitor gap analysis, ranking forecasting, and GA4/GSC reporting tied to business outcomes.</p>
+    </div>
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 40 40" fill="none">
+        <rect x="5" y="12" width="30" height="20" rx="1" stroke="#00D4FF" stroke-width="0.8"/>
+        <path d="M5 17h30" stroke="#00D4FF" stroke-width="0.5"/>
+        <circle cx="8.5" cy="14.5" r="1" fill="#00D4FF" opacity="0.5"/>
+        <circle cx="12" cy="14.5" r="1" fill="#00D4FF" opacity="0.3"/>
+        <path d="M13 24 L18 20 L23 23 L28 18" stroke="#00FFCC" stroke-width="1" fill="none"/>
+        <circle cx="28" cy="18" r="1.5" fill="#00FFCC"/>
+      </svg>
+      <h3>Content Strategy</h3>
+      <p>Pillar-cluster architecture, search-intent mapping, SERP feature targeting, and editorial calendars that compound organic traffic.</p>
+    </div>
+    <div class="service-card">
+      <svg class="service-icon" viewBox="0 0 40 40" fill="none">
+        <path d="M6 6 L34 6 L34 26 L22 26 L20 34 L18 26 L6 26 Z" stroke="#00D4FF" stroke-width="0.8" fill="none"/>
+        <circle cx="13" cy="16" r="2.5" stroke="#00FFCC" stroke-width="0.8"/>
+        <circle cx="20" cy="16" r="2.5" stroke="#00FFCC" stroke-width="0.8"/>
+        <circle cx="27" cy="16" r="2.5" stroke="#00FFCC" stroke-width="0.8"/>
+      </svg>
+      <h3>Generative Engine Optimization</h3>
+      <p>Structuring content for AI Overviews, ChatGPT citations, and LLM visibility — optimizing for the next era of search discovery.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="case-studies">
+  <div class="cs-header fade-up">
+    <div>
+      <div class="section-tag">Proven Results</div>
+      <h2>Case Studies &<br>Growth Records</h2>
+    </div>
+    <p class="section-desc">Real numbers. Real timelines. Every metric below is pulled from verified analytics — no inflated projections.</p>
+  </div>
+
+  <div class="bento-grid fade-up">
+
+    <!-- FONDTRAVELS — Large Feature Card -->
+    <div class="bento-card span-7">
+      <div class="card-label">Featured Case Study · Travel</div>
+      <div class="card-title">FondTravels.com</div>
+      <div class="card-domain">fondtravels.com</div>
+      <div class="metric-pair">
+        <div class="metric">
+          <div class="m-label">Monthly Traffic</div>
+          <div class="m-value">20,000+</div>
+          <div class="m-base">From 2,800 · +614%</div>
+        </div>
+        <div class="metric">
+          <div class="m-label">Monthly Conversions</div>
+          <div class="m-value">300+</div>
+          <div class="m-base">From &lt;100 · +200%+</div>
+        </div>
+        <div class="metric">
+          <div class="m-label">Duration</div>
+          <div class="m-value" style="font-size:1.2rem;margin-top:0.3rem">10 Mo.</div>
+          <div class="m-base">Sustained Growth</div>
+        </div>
+      </div>
+      <div class="chart-container">
+        <svg viewBox="0 0 480 130" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+          <defs>
+            <linearGradient id="grad1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <!-- Grid lines -->
+          <line x1="0" y1="100" x2="480" y2="100" stroke="#7A8BA6" stroke-width="0.3" stroke-dasharray="3,4"/>
+          <line x1="0" y1="70" x2="480" y2="70" stroke="#7A8BA6" stroke-width="0.3" stroke-dasharray="3,4"/>
+          <line x1="0" y1="40" x2="480" y2="40" stroke="#7A8BA6" stroke-width="0.3" stroke-dasharray="3,4"/>
+          <line x1="0" y1="10" x2="480" y2="10" stroke="#7A8BA6" stroke-width="0.3" stroke-dasharray="3,4"/>
+          <!-- Area fill -->
+          <path d="M0,108 L48,105 L96,100 L144,94 L192,84 L240,70 L288,52 L336,34 L384,18 L432,10 L480,6 L480,120 L0,120 Z" fill="url(#grad1)"/>
+          <!-- Line -->
+          <path d="M0,108 L48,105 L96,100 L144,94 L192,84 L240,70 L288,52 L336,34 L384,18 L432,10 L480,6" fill="none" stroke="#00D4FF" stroke-width="1.8" stroke-linejoin="round"/>
+          <!-- Dot at end -->
+          <circle cx="480" cy="6" r="4" fill="#00FFCC"/>
+          <circle cx="480" cy="6" r="8" fill="#00FFCC" opacity="0.2"/>
+          <!-- Month labels -->
+          <text x="0" y="126" font-size="9" fill="#4A5A70" font-family="DM Sans">Jan</text>
+          <text x="44" y="126" font-size="9" fill="#4A5A70" font-family="DM Sans">Feb</text>
+          <text x="92" y="126" font-size="9" fill="#4A5A70" font-family="DM Sans">Mar</text>
+          <text x="140" y="126" font-size="9" fill="#4A5A70" font-family="DM Sans">Apr</text>
+          <text x="188" y="126" font-size="9" fill="#4A5A70" font-family="DM Sans">May</text>
+          <text x="236" y="126" font-size="9" fill="#4A5A70" font-family="DM Sans">Jun</text>
+          <text x="284" y="126" font-size="9" fill="#4A5A70" font-family="DM Sans">Jul</text>
+          <text x="332" y="126" font-size="9" fill="#4A5A70" font-family="DM Sans">Aug</text>
+          <text x="380" y="126" font-size="9" fill="#4A5A70" font-family="DM Sans">Sep</text>
+          <text x="428" y="126" font-size="9" fill="#4A5A70" font-family="DM Sans">Oct</text>
+          <text y="8" x="420" font-size="9" fill="#00D4FF" font-family="DM Sans">20K+</text>
+        </svg>
+      </div>
+      <span class="industry-tag">Travel · Hospitality</span>
+    </div>
+
+    <!-- FLYOFINDER -->
+    <div class="bento-card span-5">
+      <div class="card-label">Case Study · Travel</div>
+      <div class="card-title">Flyofinder.com</div>
+      <div class="card-domain">flyofinder.com</div>
+      <div class="metric-pair">
+        <div class="metric">
+          <div class="m-label">Traffic</div>
+          <div class="m-value">10K+</div>
+          <div class="m-base">From 3,600 · 6 Mo.</div>
+        </div>
+        <div class="metric">
+          <div class="m-label">Conversions</div>
+          <div class="m-value">150+</div>
+          <div class="m-base">From &lt;50 · +200%</div>
+        </div>
+      </div>
+      <div class="chart-container">
+        <svg viewBox="0 0 240 100" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+          <defs>
+            <linearGradient id="grad2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#00FFCC" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#00FFCC" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="80" x2="240" y2="80" stroke="#7A8BA6" stroke-width="0.3" stroke-dasharray="3,4"/>
+          <line x1="0" y1="50" x2="240" y2="50" stroke="#7A8BA6" stroke-width="0.3" stroke-dasharray="3,4"/>
+          <line x1="0" y1="20" x2="240" y2="20" stroke="#7A8BA6" stroke-width="0.3" stroke-dasharray="3,4"/>
+          <path d="M0,88 L48,83 L96,72 L144,52 L192,28 L240,10 L240,95 L0,95 Z" fill="url(#grad2)"/>
+          <path d="M0,88 L48,83 L96,72 L144,52 L192,28 L240,10" fill="none" stroke="#00FFCC" stroke-width="1.8" stroke-linejoin="round"/>
+          <circle cx="240" cy="10" r="3.5" fill="#00FFCC"/>
+          <circle cx="240" cy="10" r="7" fill="#00FFCC" opacity="0.2"/>
+          <text x="0" y="8" font-size="8.5" fill="#00FFCC" font-family="DM Sans">10K</text>
+          <text x="185" y="97" font-size="8" fill="#4A5A70" font-family="DM Sans">Month 6</text>
+        </svg>
+      </div>
+      <span class="industry-tag">Flights · OTA</span>
+    </div>
+
+    <!-- GLISS -->
+    <div class="bento-card span-4">
+      <div class="card-label">Case Study · Beauty</div>
+      <div class="card-title">Gliss.in</div>
+      <div class="card-domain">gliss.in</div>
+      <div class="metric">
+        <div class="m-label">Primary Keyword</div>
+        <div class="m-value" style="font-size:1.1rem;margin-top:0.5rem">Page #1</div>
+        <div class="m-base">First-page SERP ranking achieved for primary target keyword</div>
+      </div>
+      <div style="margin-top:1.5rem">
+        <svg viewBox="0 0 180 70" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+          <!-- Bar chart showing rank improvement -->
+          <rect x="10" y="5" width="20" height="55" rx="1" fill="rgba(0,212,255,0.1)" stroke="#00D4FF" stroke-width="0.5"/>
+          <rect x="40" y="15" width="20" height="45" rx="1" fill="rgba(0,212,255,0.15)" stroke="#00D4FF" stroke-width="0.5"/>
+          <rect x="70" y="28" width="20" height="32" rx="1" fill="rgba(0,212,255,0.2)" stroke="#00D4FF" stroke-width="0.5"/>
+          <rect x="100" y="40" width="20" height="20" rx="1" fill="rgba(0,212,255,0.3)" stroke="#00D4FF" stroke-width="0.5"/>
+          <rect x="130" y="48" width="20" height="12" rx="1" fill="rgba(0,212,255,0.5)" stroke="#00D4FF" stroke-width="0.5"/>
+          <rect x="155" y="52" width="20" height="8" rx="1" fill="#00D4FF"/>
+          <line x1="0" y1="60" x2="180" y2="60" stroke="#4A5A70" stroke-width="0.5"/>
+          <text x="155" y="68" font-size="7" fill="#00D4FF" font-family="DM Sans" text-anchor="middle">P1</text>
+          <text x="0" y="4" font-size="7" fill="#4A5A70" font-family="DM Sans">Rank</text>
+          <text x="0" y="11" font-size="7" fill="#4A5A70" font-family="DM Sans">50+</text>
+          <text x="0" y="62" font-size="7" fill="#4A5A70" font-family="DM Sans">1</text>
+        </svg>
+      </div>
+      <span class="industry-tag">Beauty · Wellness</span>
+    </div>
+
+    <!-- DREAMTRAVEL -->
+    <div class="bento-card span-4">
+      <div class="card-label">Case Study · Travel</div>
+      <div class="card-title">Dreamtravel.com</div>
+      <div class="card-domain">dreamtravel.com</div>
+      <div class="achievement-num">1000<span style="font-size:1.8rem">+</span></div>
+      <div class="achievement-desc">
+        Keywords with SERP visibility achieved within the first <strong style="color:var(--cyan);font-weight:500">30 days</strong> of project initiation.
+      </div>
+      <div style="margin-top:1.2rem;display:flex;gap:0.4rem;flex-wrap:wrap">
+        <span style="font-size:0.7rem;padding:0.25rem 0.6rem;background:rgba(0,212,255,0.08);border:0.5px solid var(--border);border-radius:2px;color:var(--cyan)">Site Migration</span>
+        <span style="font-size:0.7rem;padding:0.25rem 0.6rem;background:rgba(0,212,255,0.08);border:0.5px solid var(--border);border-radius:2px;color:var(--cyan)">Topical Authority</span>
+        <span style="font-size:0.7rem;padding:0.25rem 0.6rem;background:rgba(0,212,255,0.08);border:0.5px solid var(--border);border-radius:2px;color:var(--cyan)">Rapid Indexing</span>
+      </div>
+      <span class="industry-tag">Travel</span>
+    </div>
+
+    <!-- ATLANTIS LEGAL -->
+    <div class="bento-card span-4">
+      <div class="card-label">Case Study · Legal</div>
+      <div class="card-title">Atlantis Legal Firm</div>
+      <div class="card-domain">atlantislegalfirm.com</div>
+      <p style="font-size:0.82rem;color:var(--white-dim);line-height:1.65;margin-top:0.8rem">
+        Local SEO dominance for high-intent legal practice keywords. Structured data, E-E-A-T signals, and authority content strategy for competitive legal SERPs.
+      </p>
+      <div style="margin-top:1.2rem;display:grid;grid-template-columns:1fr 1fr;gap:0.8rem">
+        <div style="padding:0.8rem;background:var(--white-faint);border-radius:2px;border:0.5px solid var(--border)">
+          <div style="font-size:0.65rem;color:var(--slate);text-transform:uppercase;letter-spacing:0.08em">Focus</div>
+          <div style="font-size:0.82rem;margin-top:0.2rem;color:var(--white)">Local SEO</div>
+        </div>
+        <div style="padding:0.8rem;background:var(--white-faint);border-radius:2px;border:0.5px solid var(--border)">
+          <div style="font-size:0.65rem;color:var(--slate);text-transform:uppercase;letter-spacing:0.08em">Signal</div>
+          <div style="font-size:0.82rem;margin-top:0.2rem;color:var(--white)">E-E-A-T</div>
+        </div>
+      </div>
+      <span class="industry-tag">Law · Legal Services</span>
+    </div>
+
+    <!-- AGGREGATE STATS -->
+    <div class="bento-card span-12" style="display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;align-items:center">
+      <div>
+        <div class="card-label">SenseProjects.com</div>
+        <div class="card-title">Real Estate</div>
+        <div style="font-size:0.8rem;color:var(--slate);margin-top:0.3rem;line-height:1.6">Full SEO audit, technical remediation, and content strategy for competitive real estate vertical.</div>
+        <span class="industry-tag">Real Estate</span>
+      </div>
+      <div>
+        <div class="card-label">aerofabricators.in</div>
+        <div class="card-title">Manufacturing</div>
+        <div style="font-size:0.8rem;color:var(--slate);margin-top:0.3rem;line-height:1.6">B2B SEO strategy — industrial keyword targeting, technical on-page, and lead generation optimization.</div>
+        <span class="industry-tag">Manufacturing</span>
+      </div>
+      <div style="border-left:0.5px solid var(--border-slate);padding-left:2rem">
+        <div class="m-label">Total Projects</div>
+        <div class="achievement-num" style="font-size:2.8rem">7+</div>
+        <div style="font-size:0.8rem;color:var(--slate);margin-top:0.3rem">Across 7 verticals</div>
+      </div>
+      <div style="border-left:0.5px solid var(--border-slate);padding-left:2rem">
+        <div class="m-label">Keywords Ranked</div>
+        <div class="achievement-num" style="font-size:2.8rem">5K<span style="font-size:1.4rem">+</span></div>
+        <div style="font-size:0.8rem;color:var(--slate);margin-top:0.3rem">Across all projects</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section id="industries">
+  <div class="fade-up">
+    <div class="section-tag">Verticals</div>
+    <h2>Industries I've<br>Grown Organically</h2>
+    <p class="section-desc" style="margin-top:1rem">Deep vertical expertise means strategies that understand your customer's search behavior, not just generic optimization playbooks.</p>
+  </div>
+  <div class="industries-flex fade-up">
+    <div class="ind-pill"><span class="ind-icon">🏠</span> Real Estate</div>
+    <div class="ind-pill"><span class="ind-icon">✨</span> Beauty & Wellness</div>
+    <div class="ind-pill"><span class="ind-icon">⚙️</span> Manufacturing & B2B</div>
+    <div class="ind-pill"><span class="ind-icon">✈️</span> Travel & Hospitality</div>
+    <div class="ind-pill"><span class="ind-icon">⚖️</span> Law Firms & Legal</div>
+    <div class="ind-pill"><span class="ind-icon">🚗</span> Automotive & Car Care</div>
+    <div class="ind-pill"><span class="ind-icon">📚</span> EdTech & Online Learning</div>
+    <div class="ind-pill"><span class="ind-icon">🌍</span> OTA & Flight Booking</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="fade-up">
+    <div class="section-tag">Portfolio</div>
+    <h2>Projects & Clients</h2>
+  </div>
+  <div class="projects-grid fade-up">
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-name">SenseProjects.com</div>
+      <div class="project-industry">Real Estate</div>
+      <div class="project-note">Technical SEO overhaul, schema implementation, and organic lead funnel for a competitive property portal.</div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-name">Gliss.in</div>
+      <div class="project-industry">Beauty & Wellness</div>
+      <div class="project-note">Primary keyword ranked on page 1. Holistic content and authority strategy for a niche beauty brand.</div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-name">aerofabricators.in</div>
+      <div class="project-industry">Manufacturing · B2B</div>
+      <div class="project-note">Industrial SEO — long-tail B2B keyword targeting, technical health, and SERP visibility from ground up.</div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">04</div>
+      <div class="project-name">FondTravels.com</div>
+      <div class="project-industry">Travel</div>
+      <div class="project-note">614% traffic growth, 300+ monthly conversions in 10 months through full-stack SEO execution.</div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">05</div>
+      <div class="project-name">Flyofinder.com</div>
+      <div class="project-industry">OTA · Flights</div>
+      <div class="project-note">Scaled from 3.6K to 10K+ monthly visitors and tripled conversions in just 6 months.</div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">06</div>
+      <div class="project-name">Dreamtravel.com</div>
+      <div class="project-industry">Travel</div>
+      <div class="project-note">1,000+ keyword visibility achieved within 30 days of project launch via rapid content & technical sprint.</div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">07</div>
+      <div class="project-name">Atlantis Legal Firm</div>
+      <div class="project-industry">Law · Legal Services</div>
+      <div class="project-note">Local SEO dominance, E-E-A-T authority signals, and structured data for high-intent legal queries.</div>
+    </div>
+    <div class="project-card" style="border-style:dashed;display:flex;align-items:center;justify-content:center;min-height:160px">
+      <div style="text-align:center">
+        <div style="font-size:1.6rem;color:var(--slate-2);margin-bottom:0.5rem">+</div>
+        <div style="font-size:0.8rem;color:var(--slate)">Your Project</div>
+        <div style="font-size:0.72rem;color:var(--slate-2);margin-top:0.2rem">Let's grow together</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-inner fade-up">
+    <div class="section-tag" style="justify-content:center">Ready to Scale</div>
+    <h2>Let's Build Your<br>Organic Growth Engine</h2>
+    <p>Whether you're starting from zero or stuck at a plateau — I'll find the gaps, build the strategy, and execute the plan that moves the needle. Free SEO audit to start.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="mailto:hello@seoexpert.com" class="btn-primary">Request a Free Audit</a>
+      <a href="#case-studies" class="btn-ghost" style="padding:0.85rem 1rem">View All Results →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">SEO<span>.</span>Expert</div>
+  <p>Technical SEO · On-Page · Off-Page · GEO · Strategy</p>
+  <p>© 2025 — All rights reserved</p>
+</footer>
+
+<!-- NEURAL NETWORK CANVAS -->
+<script>
+(function() {
+  const canvas = document.getElementById('neural-canvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, nodes, frame;
+
+  const CYAN = '#00D4FF';
+  const CYAN2 = '#00FFCC';
+  const NODE_COUNT = 55;
+
+  function resize() {
+    W = canvas.width = canvas.offsetWidth;
+    H = canvas.height = canvas.offsetHeight;
+  }
+
+  function randomNode() {
+    return {
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.35,
+      vy: (Math.random() - 0.5) * 0.35,
+      r: Math.random() * 1.8 + 0.6,
+      pulse: Math.random() * Math.PI * 2,
+      speed: Math.random() * 0.02 + 0.008,
+      active: Math.random() > 0.65,
+    };
+  }
+
+  function init() {
+    resize();
+    nodes = Array.from({ length: NODE_COUNT }, randomNode);
+  }
+
+  function drawFrame(t) {
+    ctx.clearRect(0, 0, W, H);
+
+    // Update positions
+    for (const n of nodes) {
+      n.x += n.vx;
+      n.y += n.vy;
+      n.pulse += n.speed;
+      if (n.x < -30) n.x = W + 30;
+      if (n.x > W + 30) n.x = -30;
+      if (n.y < -30) n.y = H + 30;
+      if (n.y > H + 30) n.y = -30;
+    }
+
+    // Draw connections
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i], b = nodes[j];
+        const dx = a.x - b.x, dy = a.y - b.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        const maxDist = 145;
+        if (dist < maxDist) {
+          const alpha = (1 - dist / maxDist) * 0.22;
+          const isActive = a.active || b.active;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = isActive
+            ? `rgba(0,212,255,${alpha * 1.6})`
+            : `rgba(122,139,166,${alpha * 0.6})`;
+          ctx.lineWidth = isActive ? 0.7 : 0.35;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Draw nodes
+    for (const n of nodes) {
+      const pulseFactor = 0.5 + 0.5 * Math.sin(n.pulse);
+      const r = n.r + (n.active ? pulseFactor * 1.2 : 0);
+
+      if (n.active) {
+        // Glow halo
+        const grd = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, r * 5);
+        grd.addColorStop(0, `rgba(0,212,255,${0.12 * pulseFactor})`);
+        grd.addColorStop(1, 'rgba(0,212,255,0)');
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, r * 5, 0, Math.PI * 2);
+        ctx.fillStyle = grd;
+        ctx.fill();
+      }
+
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = n.active ? CYAN : `rgba(122,139,166,0.5)`;
+      ctx.fill();
+    }
+
+    frame = requestAnimationFrame(drawFrame);
+  }
+
+  init();
+  frame = requestAnimationFrame(drawFrame);
+  window.addEventListener('resize', () => { cancelAnimationFrame(frame); init(); frame = requestAnimationFrame(drawFrame); });
+})();
+</script>
+
+<!-- SCROLL ANIMATION -->
+<script>
+(function() {
+  const els = document.querySelectorAll('.fade-up');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  els.forEach(el => obs.observe(el));
+})();
+</script>
+
+</body>
+</html>
